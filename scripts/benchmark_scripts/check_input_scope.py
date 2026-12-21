@@ -300,7 +300,7 @@ def analyze_one(path, limits):
     #     check in src/encoder.cpp).
     # ------------------------------------------------------------------
     for cnt, msg in (
-        (stats.n_crlf, "use CRLF line endings (convert with `tr -d '\r'`)"),
+        (stats.n_crlf, "use CRLF line endings (convert with `tr -d '\\r'`)"),
         (stats.n_bad_alpha, "contain bases other than A, C, G, T, N (lowercase and IUPAC codes are not supported)"),
         (stats.n_bad_npos, "have an N at a read offset above 255 or more than 255 Ns"),
     ):
