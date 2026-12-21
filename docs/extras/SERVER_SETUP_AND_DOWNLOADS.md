@@ -130,6 +130,31 @@ seqtk sample -s 42 HG002_chr20_full.fq "$FRAC" > HG002_pooled.fq
 | HG004 | `s3://giab/data/AshkenazimTrio/HG004_NA24143_mother` |
 | HG005 | `s3://giab/data/ChineseTrio/HG005_NA24631_son` |
 
+**Exact input files.** The locus-retrieval and window scripts
+(`scripts/claim3_scripts/run_locus_retrieval_capsule.sh`) read these 300x novoalign BAMs. Use them
+directly in place of the automatic selection above to get exactly the same inputs. Prefix each path with
+`https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/` (or `s3://giab/data/`). Each BAM has a
+`.bai` index beside it.
+
+| individual | BAM |
+|---|---|
+| HG002 | `AshkenazimTrio/HG002_NA24385_son/NIST_HiSeq_HG002_Homogeneity-10953946/NHGRI_Illumina300X_AJtrio_novoalign_bams/HG002.hs37d5.300x.bam` |
+| HG003 | `AshkenazimTrio/HG003_NA24149_father/NIST_HiSeq_HG003_Homogeneity-12389378/NHGRI_Illumina300X_AJtrio_novoalign_bams/HG003.hs37d5.300x.bam` |
+| HG004 | `AshkenazimTrio/HG004_NA24143_mother/NIST_HiSeq_HG004_Homogeneity-14572558/NHGRI_Illumina300X_AJtrio_novoalign_bams/HG004.hs37d5.300x.bam` |
+| HG005 | `ChineseTrio/HG005_NA24631_son/HG005_NA24631_son_HiSeq_300x/NHGRI_Illumina300X_Chinesetrio_novoalign_bams/HG005.hs37d5.300x.bam` |
+
+The truth sets are GIAB release v4.2.1 on GRCh37. Prefix each path with
+`https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/`. Here `<trio>/<individual>` is the
+directory from the table above, for example `AshkenazimTrio/HG002_NA24385_son`.
+
+| file | path |
+|---|---|
+| truth VCF, all four | `<trio>/<individual>/NISTv4.2.1/GRCh37/<IND>_GRCh37_1_22_v4.2.1_benchmark.vcf.gz` |
+| confident-region BED, HG002, HG003, HG004 | `<trio>/<individual>/NISTv4.2.1/GRCh37/<IND>_GRCh37_1_22_v4.2.1_benchmark_noinconsistent.bed` |
+| confident-region BED, HG005 | `ChineseTrio/HG005_NA24631_son/NISTv4.2.1/GRCh37/HG005_GRCh37_1_22_v4.2.1_benchmark.bed` |
+
+All of these URLs were checked and respond.
+
 Source GIAB S3 coverage varies per individual (60-300×) — this is exactly
 why the downsample-to-30× step exists: it removes that confound so that F1
 comparisons across individuals do not depend on which individual was sequenced deeper.

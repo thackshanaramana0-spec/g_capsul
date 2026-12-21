@@ -121,7 +121,7 @@ scripts/build_scripts/build_decode.sh /tmp/capsule_decode
 
 # Check 1 (full): compress, decompress and compare byte for byte through the archive. Prints BYTE-IDENTICAL,
 # or REFUSED with the reason if the input is unsupported.
-BEST=/tmp/best106 DEC=/tmp/capsule_decode scripts/build_scripts/verify_roundtrip.sh path/to/reads.fq
+BEST=/tmp/best106 DEC=/tmp/capsule_decode bash scripts/build_scripts/verify_roundtrip.sh path/to/reads.fq
 
 # Check 2 (quick): sequence column only, not through the archive
 BEST=/tmp/best106 scripts/build_scripts/verify_lossless.sh path/to/reads.fq
@@ -285,6 +285,10 @@ Points that qualify these numbers:
   does not test read order or line 3. The ordered byte-identical check
   (`verify_roundtrip.sh`) was run on simulated test inputs and on the benchmark dataset
   SRR29296997, not on all 19 datasets.
+- **Reproducing the sizes.** The values in `results/` are the sizes recorded by the benchmark
+  sweep. On SRR29296997 the released v1.2.0 code gives an archive of 15,657,156 bytes against
+  15,663,251 bytes recorded (0.04% smaller), and the round trip is byte-identical. The other 18
+  datasets were not re-run this way.
 - **Variant calling.** Every G_CAPSUL number is called from the archive with
   `CAPS_CALL_INDELS=1`, with no FASTQ and no reference. Competitors received the same reads,
   truth set, regions, normalization and scorer. Heterozygous SNV F1 per individual is
