@@ -286,9 +286,11 @@ Points that qualify these numbers:
   (`verify_roundtrip.sh`) was run on simulated test inputs and on the benchmark dataset
   SRR29296997, not on all 19 datasets.
 - **Reproducing the sizes.** The values in `results/` are the sizes recorded by the benchmark
-  sweep. On SRR29296997 the released v1.2.0 code gives an archive of 15,657,156 bytes against
-  15,663,251 bytes recorded (0.04% smaller), and the round trip is byte-identical. The other 18
-  datasets were not re-run this way.
+  sweep, which wrote archives with `CAPS_CALL=1 CAPS_NAMES=1 CAPS_QUAL=1`. On SRR29296997 the
+  released code run with those settings gives an archive of exactly 15,663,251 bytes, the recorded
+  value, and the round trip is byte-identical. Without `CAPS_CALL=1` the archive is 15,657,156
+  bytes, because that switch adds the `contig_spans` stream. The other 18 datasets were not re-run
+  this way.
 - **Variant calling.** Every G_CAPSUL number is called from the archive with
   `CAPS_CALL_INDELS=1`, with no FASTQ and no reference. Competitors received the same reads,
   truth set, regions, normalization and scorer. Heterozygous SNV F1 per individual is
@@ -330,9 +332,9 @@ PHASES=1,3 bash scripts/benchmark_scripts/benchmark_1_run.sh   # selected phases
 | Table 6, locus retrieval | 4 | `results/claim3/claim3_T3.5_locus_retrieval.csv` |
 
 **Resources.** The reported runs used a 12-core Linux server. Phase 1 compresses 59.1 GB of FASTQ
-(G_CAPSUL alone: about 47 minutes in total, at most 16 minutes and 11.4 GB peak memory for one
+(G_CAPSUL alone: about 47 minutes in total, at most 16 minutes and 10.9 GiB peak memory for one
 dataset) and also runs SPRING and Genozip. Phase 2 calls variants on chr20 for four individuals
-(G_CAPSUL peak 11.4 to 19.9 GB per individual) and runs DiscoSNP++ and Kmer2SNP. Plan for at
+(G_CAPSUL peak 10.9 to 19.0 GiB per individual) and runs DiscoSNP++ and Kmer2SNP. Plan for at
 least 32 GB of RAM and several hundred GB of disk for phases 1 to 3. On small inputs (simulated
 reads, 24,000 reads of 150 bp) encoder peak memory was about 0.6 GB.
 

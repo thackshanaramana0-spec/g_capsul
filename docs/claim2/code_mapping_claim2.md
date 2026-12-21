@@ -43,10 +43,10 @@ Names in backticks are functions, variables or environment variables. A line num
   sit on different pseudogenome segments.
 - **`scan_pair` (line 373)** runs bubble extraction across a pair of aligned sequences.
 - **`build_substrate` (line 791)** is the reconciliation step. It builds the calling substrate from
-  the contig sequences and `CallData`. It is very probably the function that the manuscript's
-  ablation toggles (F1 0.431 without collapse and re-placement, 0.888 with both). This is inferred
-  from names and from the commit history around `1fec5e0` ("Close the indel_pass accounting:
-  build_substrate is 54% and is not waste"), and the ablation was not re-run.
+  the contig sequences and `CallData`. It reads the two switches behind the manuscript's ablation
+  directly: `CAPS_NO_REMAP` (line 795, no re-placement) and `CAPS_NO_COLLAPSE` (line 796, no
+  collapse). The reported ablation (F1 0.431 with neither step, 0.888 with both) is these two
+  steps switched off and on. The ablation run itself was not repeated for this document.
 - **`collapse_contigs` (line 625)** is the contig-merging step, referred to as "collapse" in the
   ablation.
 - **`gapped_indel_scan` (line 707)** is the read-level gapped alignment scan that produces the indel
@@ -88,7 +88,7 @@ The full list of environment variables is in [`../configuration_reference.md`](.
 The manuscript tables T2.1, T2.3, T2.4 and T2.5 were compared with their CSV files and match
 exactly. The mechanics of `CAPS_PLOIDY` and `CAPS_CALL_INDELS` were confirmed by reading the code.
 
-The original run log of the F1 0.431 to 0.888 ablation is cited and was not re-run. Whether
-`build_substrate` and `collapse_contigs` are precisely the functions the ablation toggled is
-inferred from names and commit history. This distinction should be kept when the ablation numbers
-are cited.
+The original run log of the F1 0.431 to 0.888 ablation is cited and was not re-run. The code
+contains the two switches that turn the steps off (`CAPS_NO_REMAP` and `CAPS_NO_COLLAPSE`, both
+read in `build_substrate`), so the ablation can be repeated with them. Keep this distinction when
+the ablation numbers are cited.
